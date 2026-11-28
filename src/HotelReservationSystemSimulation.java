@@ -49,24 +49,70 @@ Process: Simulate payment success/failure. Calculate change if overpaid.
 Output: “Payment Successful!” or “Payment Failed” - “Transaction Confirmed” with details
 */
 
+import java.time.LocalDate;
 import java.util.Scanner;
+import java.time.format.DateTimeFormatter;
 
 public class HotelReservationSystemSimulation {
-    public static void main() {
+    static void main() {
         Scanner keyboard = new Scanner(System.in);
-
-        displayMenu();
-        byte choice = Byte.parseByte(keyboard.nextLine());
+        LocalDate day = LocalDate.now();
+        byte choice;
+        String[][] deluxeRooms = {
+                {"D101","Occupied","","","","","","","","",""},
+                {"D102","Occupied","","","","","","","","",""},
+                {"D103","","","","","","","Booked","","",""},
+                {"D104","","","","","","","","","",""},
+                {"D105","","","","","","","","Booked","",""},
+                {"D106","","","","","","","","","",""},
+                {"D107","","","","","","","","","",""},
+                {"D108","","","","","Booked","","","","",""},
+                {"D109","","","","","","","","Booked","",""},
+                {"D110","","","","","","","","","",""}
+        };
+        String[][] suiteRooms = {
+                {"T101","","","","","","","","","",""},
+                {"T102","","","","","","","","","",""},
+                {"T103","","","","","","","","","",""},
+                {"T104","","","","","","","","","",""},
+                {"T105","","","Booked","","","","","","",""}
+        };
+         do {
+             displayMenu();
+             System.out.print("     Enter your Choice (1-4): "); // 5 blank space for alignment
+             try {
+                 choice = Byte.parseByte(keyboard.nextLine());
+                 if (!(choice>=1 && choice<=4)) {
+                     System.out.println("     That is not an option! Please Try Again!"); // 5 blank space for alignment
+                     choice = 0;
+                 }
+             } catch (NumberFormatException e) {
+                 System.out.println("     That is not an option! Please Try Again!"); // 5 blank space for alignment
+                 choice = 0;
+             }
+         } while (choice==0);
+        displayRoomAvailability(suiteRooms, day);
     }
     public static void displayMenu() {
-        System.out.println(
+        System.out.print(
                 """
-                        Welcome to the Grand Hotel System\s
-                        Please Select an Option:\s
-                        1. Check Room Availability\s
-                        2. Make New Reservation\s
-                        3. Check-In Guest (Walk-in)\s
-                        4. Check-Out Guest / Generate Bill"""
+                     \s
+                     Welcome to the Grand Hotel System\s
+                     Please Select an Option:\s
+                     1. Check Room Availability\s
+                     2. Make New Reservation\s
+                     3. Check-In Guest (Walk-in)\s
+                     4. Check-Out Guest / Generate Bill\s
+                """
         );
+    }
+
+    public static void displayRoomAvailability(String[][] rooms, LocalDate day) {
+        DateTimeFormatter format = DateTimeFormatter.ofPattern("MMM dd");
+        System.out.println();
+        System.out.printf("%-5s%-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s%n", "", "", day.plusDays(1).format(format), day.plusDays(2).format(format), day.plusDays(3).format(format), day.plusDays(4).format(format), day.plusDays(5).format(format), day.plusDays(6).format(format), day.plusDays(7).format(format), day.plusDays(8).format(format), day.plusDays(9).format(format), day.plusDays(10).format(format));
+        for (String[] room : rooms) {
+            System.out.printf("%-5s%-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s%n", "", room[0], room[1], room[2], room[3], room[4], room[5], room[6], room[7], room[8], room[9], room[10]);
+        }
     }
 }
