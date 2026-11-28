@@ -56,7 +56,6 @@ import java.time.format.DateTimeFormatter;
 public class HotelReservationSystemSimulation {
     static void main() {
         Scanner keyboard = new Scanner(System.in);
-        LocalDate day = LocalDate.now();
         byte choice;
         String[][] deluxeRooms = {
                 {"D101","Occupied","","","","","","","","",""},
@@ -91,7 +90,7 @@ public class HotelReservationSystemSimulation {
                  choice = 0;
              }
          } while (choice==0);
-        displayRoomAvailability(suiteRooms, day);
+        displayRoomAvailability(suiteRooms);
     }
     public static void displayMenu() {
         System.out.print(
@@ -107,7 +106,8 @@ public class HotelReservationSystemSimulation {
         );
     }
 
-    public static void displayRoomAvailability(String[][] rooms, LocalDate day) {
+    public static void displayRoomAvailability(String[][] rooms) {
+        LocalDate day = LocalDate.now();
         DateTimeFormatter format = DateTimeFormatter.ofPattern("MMM dd");
         System.out.println();
         System.out.printf("%-5s%-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s%n", "", "", day.plusDays(1).format(format), day.plusDays(2).format(format), day.plusDays(3).format(format), day.plusDays(4).format(format), day.plusDays(5).format(format), day.plusDays(6).format(format), day.plusDays(7).format(format), day.plusDays(8).format(format), day.plusDays(9).format(format), day.plusDays(10).format(format));
