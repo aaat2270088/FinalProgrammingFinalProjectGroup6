@@ -24,5 +24,10 @@ another value. The user may repeatedly supply an invalid value. The processing s
 enters a valid value.
 */
 
+import java.util.Scanner;
+
 public class HotelReservationSystemSimulation {
+    public static void main(String[] args) {
+        Scanner keyboard = new Scanner(System.in);
+    }
 }
