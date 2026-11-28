@@ -52,9 +52,21 @@ Output: “Payment Successful!” or “Payment Failed” - “Transaction Confi
 import java.util.Scanner;
 
 public class HotelReservationSystemSimulation {
-    public static void main(String[] args) {
+    public static void main() {
         Scanner keyboard = new Scanner(System.in);
 
-
+        displayMenu();
+        byte choice = Byte.parseByte(keyboard.nextLine());
+    }
+    public static void displayMenu() {
+        System.out.println(
+                """
+                        Welcome to the Grand Hotel System\s
+                        Please Select an Option:\s
+                        1. Check Room Availability\s
+                        2. Make New Reservation\s
+                        3. Check-In Guest (Walk-in)\s
+                        4. Check-Out Guest / Generate Bill"""
+        );
     }
 }
