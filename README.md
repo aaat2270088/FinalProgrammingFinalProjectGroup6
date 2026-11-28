@@ -1,4 +1,4 @@
-# Tutorial
+# Final Project for CS112 Computer Programming
 
-This is a tutorial where you will learn how to create Git
-repositories from your projects and share them on GitHub.
+This is the Final Project of Group 6 in Computer Programming for
+the First Semester
