@@ -56,6 +56,8 @@ import java.time.format.DateTimeFormatter;
 public class HotelReservationSystemSimulation {
     static Scanner keyboard = new Scanner(System.in);
     static boolean running = true;
+    static LocalDate day = LocalDate.now();
+    static DateTimeFormatter format = DateTimeFormatter.ofPattern("MMM dd");
 
     static void main() {
 
@@ -106,12 +108,12 @@ public class HotelReservationSystemSimulation {
             switch (choices("     Enter your Choice (0-4): ", 0, 4, "     That is not an option! Please Try Again!")) {
                 case 1:
                     System.out.println();
-                    switch (choices("Which rooms would you like to check? (1: Standard, 2: Deluxe, 3: Suite): )", 1, 3, "     Please enter: 1 for Standard,2 for Deluxe,3 for Suite")) {
+                    switch (choices("     Which rooms would you like to check? (1: Standard, 2: Deluxe, 3: Suite): ", 1, 3, "     Please enter: 1 for Standard,2 for Deluxe,3 for Suite")) {
                         case 1:
                             displayRoomAvailability(standardRooms);
                             System.out.println("     room type: Standard\n" +
                                     "     total rooms:     15\n" +
-                                    "     available rooms: " + checkAvailable(standardRooms) + "\n" +
+                                    "     available rooms: " + countAvailable(standardRooms) + "\n" +
                                     "     price per night: ₱2,500/night");
                             System.out.print("     press any key to continue, press '0' to end: ");
                             running = !keyboard.nextLine().equals("0");
@@ -120,7 +122,7 @@ public class HotelReservationSystemSimulation {
                             displayRoomAvailability(deluxeRooms);
                             System.out.println("     room type: Deluxe\n" +
                                     "     total rooms:     10\n" +
-                                    "     available rooms: " + checkAvailable(deluxeRooms) + "\n" +
+                                    "     available rooms: " + countAvailable(deluxeRooms) + "\n" +
                                     "     price per night: ₱4,000/night");
                             System.out.print("     press any key to continue, press '0' to end: ");
                             running = !keyboard.nextLine().equals("0");
@@ -129,7 +131,7 @@ public class HotelReservationSystemSimulation {
                             displayRoomAvailability(suiteRooms);
                             System.out.println("     room type: Suite\n" +
                                     "     total rooms:     5\n" +
-                                    "     available rooms: " + checkAvailable(suiteRooms) + "\n" +
+                                    "     available rooms: " + countAvailable(suiteRooms) + "\n" +
                                     "     price per night: @ ₱8,000/night");
                             System.out.print("     press any key to continue, press '0' to end: ");
                             running = !keyboard.nextLine().equals("0");
@@ -137,7 +139,34 @@ public class HotelReservationSystemSimulation {
                     }
                     break;
                 case 2:
-
+                    System.out.println();
+                    System.out.print("     Input Guest Name: ");
+                    String guestName = keyboard.nextLine();
+                    switch (choices("     Which room type would you like to book? (1: Standard, 2: Deluxe, 3: Suite): ", 1, 3, "     Please enter: 1 for Standard,2 for Deluxe,3 for Suite")) {
+                        case 1:
+                            displayRoomAvailability(standardRooms);
+                            System.out.println("     room type: Standard\n" +
+                                    "     total rooms:     15\n" +
+                                    "     available rooms: " + countAvailable(standardRooms) + "\n" +
+                                    "     price per night: ₱2,500/night");
+                            break;
+                        case 2:
+                            displayRoomAvailability(deluxeRooms);
+                            System.out.println("     room type: Deluxe\n" +
+                                    "     total rooms:     10\n" +
+                                    "     available rooms: " + countAvailable(deluxeRooms) + "\n" +
+                                    "     price per night: ₱4,000/night");
+                            break;
+                        case 3:
+                            displayRoomAvailability(suiteRooms);
+                            System.out.println("     room type: Suite\n" +
+                                    "     total rooms:     5\n" +
+                                    "     available rooms: " + countAvailable(suiteRooms) + "\n" +
+                                    "     price per night: @ ₱8,000/night");
+                            break;
+                    }
+                    int daysBooked = choices("     Input number of days to be booked: ",1, 10,"      Invalid! Please input number of days to be booked: ");
+                    newReservation(daysBooked);
                     break;
                 case 3:
 
@@ -169,8 +198,6 @@ public class HotelReservationSystemSimulation {
     }
 
     public static void displayRoomAvailability(String[][] rooms) {
-        LocalDate day = LocalDate.now();
-        DateTimeFormatter format = DateTimeFormatter.ofPattern("MMM dd");
         System.out.println();
         System.out.printf("%-5s%-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s%n", "", "", day.plusDays(1).format(format), day.plusDays(2).format(format), day.plusDays(3).format(format), day.plusDays(4).format(format), day.plusDays(5).format(format), day.plusDays(6).format(format), day.plusDays(7).format(format), day.plusDays(8).format(format), day.plusDays(9).format(format), day.plusDays(10).format(format));
         for (String[] room : rooms) {
@@ -178,7 +205,7 @@ public class HotelReservationSystemSimulation {
         }
     }
 
-    public static int checkAvailable(String[][] rooms) {
+    public static int countAvailable(String[][] rooms) {
         int count = 0;
         for (int i = 0; i < rooms.length; i++) {
                 if (rooms[i][1] != "Occupied") {
@@ -201,7 +228,12 @@ public class HotelReservationSystemSimulation {
         return selectedValue;
     }
 
-    public static Integer choices(String prompt, int minRange, int maxRange) {
-        return choices(prompt, minRange, maxRange, "");
+    public static void newReservation(int days) {
+        String date = "";
+        for (int i=1; i<=days; i++){
+            System.out.print("     Date " + i + ": ");
+            date = keyboard.nextLine().equals(day.plusDays(1).format(format)) ? "Available" : "" ;
+        }
+        System.out.println(date);
     }
 }
