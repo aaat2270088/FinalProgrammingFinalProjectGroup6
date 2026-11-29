@@ -55,6 +55,7 @@ import java.time.format.DateTimeFormatter;
 
 public class HotelReservationSystemSimulation {
     static Scanner keyboard = new Scanner(System.in);
+    static boolean running = true;
 
     static void main() {
 
@@ -88,39 +89,52 @@ public class HotelReservationSystemSimulation {
                 {"T104", "", "", "", "", "", "", "", "", "", ""},
                 {"T105", "", "", "Booked", "", "", "", "", "", "", ""}
         };
-        displayMenu();
 
-        switch (choices("     Enter your Choice (1-4): ", 1, 4, "     That is not an option! Please Try Again!")) {
-            case 1:
-                System.out.println();
-                switch (choices("Which rooms would you like to check? (1: Standard, 2: Deluxe, 3: Suite): )", 1, 3, "     Please enter: 1 for Standard,2 for Deluxe,3 for Suite")) {
-                    case 1:
-                        displayRoomAvailability(standardRooms);
-                        System.out.println("     room type: Standard\n" +
-                                "     total rooms:     15\n" +
-                                "     available rooms: " + checkAvailable(standardRooms) + "\n" +
-                                "     price per night: ₱2,500/night");
-                        break;
-                    case 2:
-                        displayRoomAvailability(deluxeRooms);
-                        System.out.println("     room type: Deluxe\n"+
-                                "     total rooms:     10\n"+
-                                "     available rooms: " + checkAvailable(deluxeRooms) + "\n" +
-                                "     price per night: ₱4,000/night");
-                        break;
-                    case 3:
-                        displayRoomAvailability(suiteRooms);
-                        System.out.println("     room type: Suite\n"+
-                                "     total rooms:     5\n"+
-                                "     available rooms: " + checkAvailable(suiteRooms) + "\n" +
-                                "     price per night: @ ₱8,000/night");
-                        break;
-                }
-                break;
-            case 2:
+        do {
+            displayMenu();
 
-                break;
-        }
+            switch (choices("     Enter your Choice (0-4): ", 0, 4, "     That is not an option! Please Try Again!")) {
+                case 1:
+                    System.out.println();
+                    switch (choices("Which rooms would you like to check? (1: Standard, 2: Deluxe, 3: Suite): )", 1, 3, "     Please enter: 1 for Standard,2 for Deluxe,3 for Suite")) {
+                        case 1:
+                            displayRoomAvailability(standardRooms);
+                            System.out.println("     room type: Standard\n" +
+                                    "     total rooms:     15\n" +
+                                    "     available rooms: " + checkAvailable(standardRooms) + "\n" +
+                                    "     price per night: ₱2,500/night");
+                            break;
+                        case 2:
+                            displayRoomAvailability(deluxeRooms);
+                            System.out.println("     room type: Deluxe\n" +
+                                    "     total rooms:     10\n" +
+                                    "     available rooms: " + checkAvailable(deluxeRooms) + "\n" +
+                                    "     price per night: ₱4,000/night");
+                            break;
+                        case 3:
+                            displayRoomAvailability(suiteRooms);
+                            System.out.println("     room type: Suite\n" +
+                                    "     total rooms:     5\n" +
+                                    "     available rooms: " + checkAvailable(suiteRooms) + "\n" +
+                                    "     price per night: @ ₱8,000/night");
+                            break;
+                    }
+                    break;
+                case 2:
+
+                    break;
+                case 3:
+
+                    break;
+                case 4:
+
+                    break;
+                case 0:
+                    running = false;
+                    break;
+            }
+        } while (running);
+        System.exit(0);
     }
 
     public static void displayMenu() {
@@ -133,6 +147,7 @@ public class HotelReservationSystemSimulation {
                              2. Make New Reservation\s
                              3. Check-In Guest (Walk-in)\s
                              4. Check-Out Guest / Generate Bill\s
+                             0. Exit\s
                         """
         );
     }
