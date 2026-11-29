@@ -50,59 +50,91 @@ Output: “Payment Successful!” or “Payment Failed” - “Transaction Confi
 */
 
 import java.time.LocalDate;
+import java.util.HashMap;
+import java.util.InputMismatchException;
+import java.util.Optional;
 import java.util.Scanner;
 import java.time.format.DateTimeFormatter;
+import javax.swing.JOptionPane;
 
 public class HotelReservationSystemSimulation {
+    static Scanner keyboard = new Scanner(System.in);
+
     static void main() {
-        Scanner keyboard = new Scanner(System.in);
-        byte choice;
+
+        int choice;
+
+        String[][] standardRooms = {
+                {""},
+                {""}
+        };
+
         String[][] deluxeRooms = {
-                {"D101","Occupied","","","","","","","","",""},
-                {"D102","Occupied","","","","","","","","",""},
-                {"D103","","","","","","","Booked","","",""},
-                {"D104","","","","","","","","","",""},
-                {"D105","","","","","","","","Booked","",""},
-                {"D106","","","","","","","","","",""},
-                {"D107","","","","","","","","","",""},
-                {"D108","","","","","Booked","","","","",""},
-                {"D109","","","","","","","","Booked","",""},
-                {"D110","","","","","","","","","",""}
+                {"D101", "Occupied", "", "", "", "", "", "", "", "", ""},
+                {"D102", "Occupied", "", "", "", "", "", "", "", "", ""},
+                {"D103", "", "", "", "", "", "", "Booked", "", "", ""},
+                {"D104", "", "", "", "", "", "", "", "", "", ""},
+                {"D105", "", "", "", "", "", "", "", "Booked", "", ""},
+                {"D106", "", "", "", "", "", "", "", "", "", ""},
+                {"D107", "", "", "", "", "", "", "", "", "", ""},
+                {"D108", "", "", "", "", "Booked", "", "", "", "", ""},
+                {"D109", "", "", "", "", "", "", "", "Booked", "", ""},
+                {"D110", "", "", "", "", "", "", "", "", "", ""}
         };
+
         String[][] suiteRooms = {
-                {"T101","","","","","","","","","",""},
-                {"T102","","","","","","","","","",""},
-                {"T103","","","","","","","","","",""},
-                {"T104","","","","","","","","","",""},
-                {"T105","","","Booked","","","","","","",""}
+                {"T101", "", "", "", "", "", "", "", "", "", ""},
+                {"T102", "", "", "", "", "", "", "", "", "", ""},
+                {"T103", "", "", "", "", "", "", "", "", "", ""},
+                {"T104", "", "", "", "", "", "", "", "", "", ""},
+                {"T105", "", "", "Booked", "", "", "", "", "", "", ""}
         };
-         do {
-             displayMenu();
-             System.out.print("     Enter your Choice (1-4): "); // 5 blank space for alignment
-             try {
-                 choice = Byte.parseByte(keyboard.nextLine());
-                 if (!(choice>=1 && choice<=4)) {
-                     System.out.println("     That is not an option! Please Try Again!"); // 5 blank space for alignment
-                     choice = 0;
-                 }
-             } catch (NumberFormatException e) {
-                 System.out.println("     That is not an option! Please Try Again!"); // 5 blank space for alignment
-                 choice = 0;
-             }
-         } while (choice==0);
-        displayRoomAvailability(suiteRooms);
+        displayMenu();
+
+        switch (choices("     Enter your Choice (1-4): ", 1, 4, "     That is not an option! Please Try Again!")) {
+            case 1:
+                System.out.println();
+                switch (choices("Which rooms would you like to check? (1: Standard, 2: Deluxe, 3: Suite): )", 1, 3, "     Please enter: 1 for Standard,2 for Deluxe,3 for Suite")) {
+                    case 1:
+                        displayRoomAvailability(standardRooms);
+                        System.out.println("     room type: Standard\n" +
+                                "     total rooms:     15\n" +
+                                "     available rooms: " + checkAvailable(standardRooms) + "\n" +
+                                "     price per night: ₱2,500/night");
+                        break;
+                    case 2:
+                        displayRoomAvailability(deluxeRooms);
+                        System.out.println("     room type: Deluxe\n"+
+                                "     total rooms:     10\n"+
+                                "     available rooms: " + checkAvailable(deluxeRooms) + "\n" +
+                                "     price per night: ₱4,000/night");
+                        break;
+                    case 3:
+                        displayRoomAvailability(suiteRooms);
+                        System.out.println("     room type: Suite\n"+
+                                "     total rooms:     5\n"+
+                                "     available rooms: " + checkAvailable(suiteRooms) + "\n" +
+                                "     price per night: @ ₱8,000/night");
+                        break;
+                }
+                break;
+            case 2:
+
+                break;
+        }
     }
+
     public static void displayMenu() {
         System.out.print(
                 """
-                     \s
-                     Welcome to the Grand Hotel System\s
-                     Please Select an Option:\s
-                     1. Check Room Availability\s
-                     2. Make New Reservation\s
-                     3. Check-In Guest (Walk-in)\s
-                     4. Check-Out Guest / Generate Bill\s
-                """
+                             \s
+                             Welcome to the Grand Hotel System\s
+                             Please Select an Option:\s
+                             1. Check Room Availability\s
+                             2. Make New Reservation\s
+                             3. Check-In Guest (Walk-in)\s
+                             4. Check-Out Guest / Generate Bill\s
+                        """
         );
     }
 
@@ -114,5 +146,32 @@ public class HotelReservationSystemSimulation {
         for (String[] room : rooms) {
             System.out.printf("%-5s%-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s%n", "", room[0], room[1], room[2], room[3], room[4], room[5], room[6], room[7], room[8], room[9], room[10]);
         }
+    }
+
+    public static int checkAvailable(String[][] rooms) {
+        int count = 0;
+        for (int i = 0; i < rooms.length; i++) {
+                if (rooms[i][1] != "Occupied") {
+                    count++;
+                }
+        }
+        return count;
+    }
+
+    public static Integer choices(String prompt, int minRange, int maxRange, String errorMessage) {
+        Integer selectedValue = null;
+        do {
+            System.out.print(prompt);
+            try {
+                selectedValue = Integer.parseInt(keyboard.nextLine());
+            } catch (NumberFormatException e) {
+                System.out.println(errorMessage);
+            }
+        } while (selectedValue == null || selectedValue < minRange || selectedValue > maxRange);
+        return selectedValue;
+    }
+
+    public static Integer choices(String prompt, int minRange, int maxRange) {
+        return choices(prompt, minRange, maxRange, "");
     }
 }
