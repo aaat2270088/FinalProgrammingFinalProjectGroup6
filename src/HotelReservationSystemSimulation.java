@@ -251,7 +251,7 @@ public class HotelReservationSystemSimulation {
     }
 
     public static int findAvailable(int choice, int[] dateIndexes) {
-        boolean available = true;
+        boolean available;
         int indexOfAvailable = -1;
         switch (choice) {
             case 1:
