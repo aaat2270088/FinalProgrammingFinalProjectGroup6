@@ -50,12 +50,8 @@ Output: “Payment Successful!” or “Payment Failed” - “Transaction Confi
 */
 
 import java.time.LocalDate;
-import java.util.HashMap;
-import java.util.InputMismatchException;
-import java.util.Optional;
 import java.util.Scanner;
 import java.time.format.DateTimeFormatter;
-import javax.swing.JOptionPane;
 
 public class HotelReservationSystemSimulation {
     static Scanner keyboard = new Scanner(System.in);
