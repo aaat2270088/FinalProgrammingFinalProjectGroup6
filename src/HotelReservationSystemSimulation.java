@@ -50,6 +50,7 @@ Output: “Payment Successful!” or “Payment Failed” - “Transaction Confi
 */
 
 import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.Scanner;
 import java.time.format.DateTimeFormatter;
 
@@ -59,48 +60,48 @@ public class HotelReservationSystemSimulation {
     static LocalDate day = LocalDate.now();
     static DateTimeFormatter format = DateTimeFormatter.ofPattern("MMM dd");
 
+    static String[][] standardRooms = {
+            {"S101", "Occupied", "", "", "", "", "", "", "", "", ""},
+            {"S102", "Occupied", "", "", "", "", "", "", "", "", ""},
+            {"S103", "", "", "", "", "", "", "Booked", "", "", ""},
+            {"S104", "", "", "", "", "", "", "", "", "", ""},
+            {"S105", "", "", "", "", "", "", "", "Booked", "", ""},
+            {"S106", "Occupied", "", "", "", "", "", "", "", "", ""},
+            {"S107", "Occupied", "", "", "", "", "", "", "", "", ""},
+            {"S108", "", "", "", "", "", "", "Booked", "", "", ""},
+            {"S109", "", "", "", "", "", "", "", "", "", ""},
+            {"S110", "", "", "", "", "", "", "", "Booked", "", ""},
+            {"S111", "Occupied", "", "", "", "", "", "", "", "", ""},
+            {"S112", "Occupied", "", "", "", "", "", "", "", "", ""},
+            {"S113", "", "", "", "", "", "", "Booked", "", "", ""},
+            {"S114", "", "", "", "", "", "", "", "", "", ""},
+            {"S115", "", "", "", "", "", "", "", "Booked", "", ""}
+    };
+
+    static String[][] deluxeRooms = {
+            {"D101", "Occupied", "", "", "", "", "", "", "", "", ""},
+            {"D102", "Occupied", "", "", "", "", "", "", "", "", ""},
+            {"D103", "", "", "", "", "", "", "Booked", "", "", ""},
+            {"D104", "", "", "", "", "", "", "", "", "", ""},
+            {"D105", "", "", "", "", "", "", "", "Booked", "", ""},
+            {"D106", "", "", "", "", "", "", "", "", "", ""},
+            {"D107", "", "", "", "", "", "", "", "", "", ""},
+            {"D108", "", "", "", "", "Booked", "", "", "", "", ""},
+            {"D109", "", "", "", "", "", "", "", "Booked", "", ""},
+            {"D110", "", "", "", "", "", "", "", "", "", ""}
+    };
+
+    static String[][] suiteRooms = {
+            {"T101", "", "", "", "", "", "", "", "", "", ""},
+            {"T102", "", "", "", "", "", "", "", "", "", ""},
+            {"T103", "", "", "", "", "", "", "", "", "", ""},
+            {"T104", "", "", "", "", "", "", "", "", "", ""},
+            {"T105", "", "", "Booked", "", "", "", "", "", "", ""}
+    };
+
     static void main() {
 
-        int choice;
-
-        String[][] standardRooms = {
-                {"S101", "Occupied", "", "", "", "", "", "", "", "", ""},
-                {"S102", "Occupied", "", "", "", "", "", "", "", "", ""},
-                {"S103", "", "", "", "", "", "", "Booked", "", "", ""},
-                {"S104", "", "", "", "", "", "", "", "", "", ""},
-                {"S105", "", "", "", "", "", "", "", "Booked", "", ""},
-                {"S106", "Occupied", "", "", "", "", "", "", "", "", ""},
-                {"S107", "Occupied", "", "", "", "", "", "", "", "", ""},
-                {"S108", "", "", "", "", "", "", "Booked", "", "", ""},
-                {"S109", "", "", "", "", "", "", "", "", "", ""},
-                {"S110", "", "", "", "", "", "", "", "Booked", "", ""},
-                {"S111", "Occupied", "", "", "", "", "", "", "", "", ""},
-                {"S112", "Occupied", "", "", "", "", "", "", "", "", ""},
-                {"S113", "", "", "", "", "", "", "Booked", "", "", ""},
-                {"S114", "", "", "", "", "", "", "", "", "", ""},
-                {"S115", "", "", "", "", "", "", "", "Booked", "", ""}
-        };
-
-        String[][] deluxeRooms = {
-                {"D101", "Occupied", "", "", "", "", "", "", "", "", ""},
-                {"D102", "Occupied", "", "", "", "", "", "", "", "", ""},
-                {"D103", "", "", "", "", "", "", "Booked", "", "", ""},
-                {"D104", "", "", "", "", "", "", "", "", "", ""},
-                {"D105", "", "", "", "", "", "", "", "Booked", "", ""},
-                {"D106", "", "", "", "", "", "", "", "", "", ""},
-                {"D107", "", "", "", "", "", "", "", "", "", ""},
-                {"D108", "", "", "", "", "Booked", "", "", "", "", ""},
-                {"D109", "", "", "", "", "", "", "", "Booked", "", ""},
-                {"D110", "", "", "", "", "", "", "", "", "", ""}
-        };
-
-        String[][] suiteRooms = {
-                {"T101", "", "", "", "", "", "", "", "", "", ""},
-                {"T102", "", "", "", "", "", "", "", "", "", ""},
-                {"T103", "", "", "", "", "", "", "", "", "", ""},
-                {"T104", "", "", "", "", "", "", "", "", "", ""},
-                {"T105", "", "", "Booked", "", "", "", "", "", "", ""}
-        };
+        int choice, daysBooked;
 
         do {
             displayMenu();
@@ -115,8 +116,6 @@ public class HotelReservationSystemSimulation {
                                     "     total rooms:     15\n" +
                                     "     available rooms: " + countAvailable(standardRooms) + "\n" +
                                     "     price per night: ₱2,500/night");
-                            System.out.print("     press any key to continue, press '0' to end: ");
-                            running = !keyboard.nextLine().equals("0");
                             break;
                         case 2:
                             displayRoomAvailability(deluxeRooms);
@@ -124,8 +123,7 @@ public class HotelReservationSystemSimulation {
                                     "     total rooms:     10\n" +
                                     "     available rooms: " + countAvailable(deluxeRooms) + "\n" +
                                     "     price per night: ₱4,000/night");
-                            System.out.print("     press any key to continue, press '0' to end: ");
-                            running = !keyboard.nextLine().equals("0");
+
                             break;
                         case 3:
                             displayRoomAvailability(suiteRooms);
@@ -133,10 +131,10 @@ public class HotelReservationSystemSimulation {
                                     "     total rooms:     5\n" +
                                     "     available rooms: " + countAvailable(suiteRooms) + "\n" +
                                     "     price per night: @ ₱8,000/night");
-                            System.out.print("     press any key to continue, press '0' to end: ");
-                            running = !keyboard.nextLine().equals("0");
                             break;
                     }
+                    System.out.print("     press any key to continue, press '0' to end: ");
+                    running = !keyboard.nextLine().equals("0");
                     break;
                 case 2:
                     System.out.println();
@@ -149,6 +147,8 @@ public class HotelReservationSystemSimulation {
                                     "     total rooms:     15\n" +
                                     "     available rooms: " + countAvailable(standardRooms) + "\n" +
                                     "     price per night: ₱2,500/night");
+                            daysBooked = choices("     Input number of days to be booked: ",1, 10,"      Invalid! Please input number of days to be booked: ");
+                            newReservation(daysBooked, 1);
                             break;
                         case 2:
                             displayRoomAvailability(deluxeRooms);
@@ -156,6 +156,8 @@ public class HotelReservationSystemSimulation {
                                     "     total rooms:     10\n" +
                                     "     available rooms: " + countAvailable(deluxeRooms) + "\n" +
                                     "     price per night: ₱4,000/night");
+                            daysBooked = choices("     Input number of days to be booked: ",1, 10,"      Invalid! Please input number of days to be booked: ");
+                            newReservation(daysBooked, 2);
                             break;
                         case 3:
                             displayRoomAvailability(suiteRooms);
@@ -163,10 +165,10 @@ public class HotelReservationSystemSimulation {
                                     "     total rooms:     5\n" +
                                     "     available rooms: " + countAvailable(suiteRooms) + "\n" +
                                     "     price per night: @ ₱8,000/night");
+                            daysBooked = choices("     Input number of days to be booked: ",1, 10,"      Invalid! Please input number of days to be booked: ");
+                            newReservation(daysBooked, 3);
                             break;
                     }
-                    int daysBooked = choices("     Input number of days to be booked: ",1, 10,"      Invalid! Please input number of days to be booked: ");
-                    newReservation(daysBooked);
                     break;
                 case 3:
 
@@ -228,12 +230,20 @@ public class HotelReservationSystemSimulation {
         return selectedValue;
     }
 
-    public static void newReservation(int days) {
-        String date = "";
+    public static void newReservation(int days, int choice) {
+        String[] finalDates = new String[days];
         for (int i=1; i<=days; i++){
-            System.out.print("     Date " + i + ": ");
-            date = keyboard.nextLine().equals(day.plusDays(1).format(format)) ? "Available" : "" ;
+            System.out.print("     Date " + i + "(Format: MMM dd): ");
+            String newDate = keyboard.nextLine();
+            for (int j=1; j<=10; j++) {
+                if (newDate.equals(day.plusDays(j).format(format)) && Arrays.stream(finalDates).anyMatch(newDate::equalsIgnoreCase)) {i--; break;}
+                else if (newDate.equalsIgnoreCase(day.plusDays(j).format(format))) {finalDates[i-1] = newDate; break;}
+                else if (j==10 && !newDate.equalsIgnoreCase(day.plusDays(j).format(format))) i--;
+            }
         }
-        System.out.println(date);
+    }
+
+    public static void changeArray(String[][] arrayToBeChanged, String changes) {
+
     }
 }
