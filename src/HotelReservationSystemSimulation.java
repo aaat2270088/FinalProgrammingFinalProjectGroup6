@@ -61,8 +61,11 @@ public class HotelReservationSystemSimulation {
         int choice;
 
         String[][] standardRooms = {
-                {""},
-                {""}
+                {"S101", "Occupied", "", "", "", "", "", "", "", "", ""},
+                {"S102", "Occupied", "", "", "", "", "", "", "", "", ""},
+                {"S103", "", "", "", "", "", "", "Booked", "", "", ""},
+                {"S104", "", "", "", "", "", "", "", "", "", ""},
+                {"S105", "", "", "", "", "", "", "", "Booked", "", ""}
         };
 
         String[][] deluxeRooms = {
