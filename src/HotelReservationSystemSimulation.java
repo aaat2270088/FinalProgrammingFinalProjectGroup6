@@ -113,6 +113,8 @@ public class HotelReservationSystemSimulation {
                                     "     total rooms:     15\n" +
                                     "     available rooms: " + checkAvailable(standardRooms) + "\n" +
                                     "     price per night: ₱2,500/night");
+                            System.out.print("     press any key to continue, press '0' to end: ");
+                            running = !keyboard.nextLine().equals("0");
                             break;
                         case 2:
                             displayRoomAvailability(deluxeRooms);
@@ -120,6 +122,8 @@ public class HotelReservationSystemSimulation {
                                     "     total rooms:     10\n" +
                                     "     available rooms: " + checkAvailable(deluxeRooms) + "\n" +
                                     "     price per night: ₱4,000/night");
+                            System.out.print("     press any key to continue, press '0' to end: ");
+                            running = !keyboard.nextLine().equals("0");
                             break;
                         case 3:
                             displayRoomAvailability(suiteRooms);
@@ -127,6 +131,8 @@ public class HotelReservationSystemSimulation {
                                     "     total rooms:     5\n" +
                                     "     available rooms: " + checkAvailable(suiteRooms) + "\n" +
                                     "     price per night: @ ₱8,000/night");
+                            System.out.print("     press any key to continue, press '0' to end: ");
+                            running = !keyboard.nextLine().equals("0");
                             break;
                     }
                     break;
