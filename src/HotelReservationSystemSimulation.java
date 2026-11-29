@@ -175,7 +175,58 @@ public class HotelReservationSystemSimulation {
                     }
                     break;
                 case 3:
+                    System.out.println();
+                    System.out.print("     Input Guest Name: ");
+                    String checkInName = keyboard.nextLine();
+                    int roomType = choices(
+                            "Select Room Type (1: Standard, 2: Deluxe, 3: Suite): ",
+                            1, 3,
+                            "     Invalid room type!"
+                    );
+                    String[][] selectedRooms;
 
+                    switch (roomType) {
+                        case 1:
+                            selectedRooms = standardRooms;
+                            break;
+                        case 2:
+                            selectedRooms = deluxeRooms;
+                            break;
+                        default:
+                            selectedRooms = suiteRooms;
+                            break;
+                    }
+
+                    displayRoomAvailability(selectedRooms);
+                    System.out.print("Input Room Number: ");
+                    String roomNumber = keyboard.nextLine();
+
+                    boolean found = false;
+                    for (int i = 0; i < selectedRooms.length; i++) {
+                        if (selectedRooms[i][0].equalsIgnoreCase(roomNumber)) {
+                            found = true;
+                            if (selectedRooms[i][1].equals("Occupied")) {
+                                System.out.println("Room is already occupied!");
+                            } else {
+                                System.out.print("Enter Payment: ₱");
+                                double payment = Double.parseDouble(keyboard.nextLine());
+                                if (payment >= 2500) {
+                                    selectedRooms[i][1] = "Occupied";
+                                    selectedRooms[i][2] = checkInName;
+
+                                    System.out.println("Payment Successful!");
+                                    System.out.println("Check-In Successful!");
+                                    System.out.println("Guest " + checkInName + " is now occupying Room " + roomNumber);
+                                } else {
+                                    System.out.println("Payment Failed! Insufficient payment.");
+                                }
+                            }
+                            break;
+                        }
+                    }
+                    if (!found) {
+                        System.out.println("     Room number not found!");
+                    }
                     break;
                 case 4:
 
