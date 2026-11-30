@@ -92,9 +92,9 @@ public class HotelReservationSystemSimulation {
     };
 
     static String[][] suiteRooms = {
-            {"T101", "", "", "Booked", "", "", "", "", "", "", ""},
-            {"T102", "", "", "Booked", "", "", "", "", "", "", ""},
-            {"T103", "", "", "Booked", "", "", "", "", "", "", ""},
+            {"T101", "", "", "", "", "", "", "", "", "", ""},
+            {"T102", "", "", "", "", "", "", "", "", "", ""},
+            {"T103", "", "", "", "", "", "", "", "", "", ""},
             {"T104", "", "", "", "", "", "", "", "", "", ""},
             {"T105", "", "", "Booked", "", "", "", "", "", "", ""}
     };
@@ -360,17 +360,17 @@ public class HotelReservationSystemSimulation {
         );
     }
 
-    public static void changeArray(int choice, int indexToChangeX, int[] indexToChangeY, String changes) {
-        for (int i=0; i<indexToChangeY.length; i++)
+    public static void changeArray(int choice, int indexX, int[] indexY, String changes) {
+        for (int i=0; i<indexY.length; i++)
         switch (choice) {
             case 1:
-                standardRooms[indexToChangeX][indexToChangeY[i]] = changes;
+                standardRooms[indexX][indexY[i]] = changes;
                 break;
             case 2:
-                deluxeRooms[indexToChangeX][indexToChangeY[i]] = changes;
+                deluxeRooms[indexX][indexY[i]] = changes;
                 break;
             case 3:
-                suiteRooms[indexToChangeX][indexToChangeY[i]] = changes;
+                suiteRooms[indexX][indexY[i]] = changes;
                 break;
         }
     }
