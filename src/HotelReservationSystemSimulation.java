@@ -92,9 +92,9 @@ public class HotelReservationSystemSimulation {
     };
 
     static String[][] suiteRooms = {
-            {"T101", "", "", "", "", "", "", "", "", "", ""},
-            {"T102", "", "", "", "", "", "", "", "", "", ""},
-            {"T103", "", "", "", "", "", "", "", "", "", ""},
+            {"T101", "", "", "Booked", "", "", "", "", "", "", ""},
+            {"T102", "", "", "Booked", "", "", "", "", "", "", ""},
+            {"T103", "", "", "Booked", "", "", "", "", "", "", ""},
             {"T104", "", "", "", "", "", "", "", "", "", ""},
             {"T105", "", "", "Booked", "", "", "", "", "", "", ""}
     };
@@ -149,8 +149,9 @@ public class HotelReservationSystemSimulation {
                                     "     available rooms: " + countAvailable(standardRooms) + "\n" +
                                     "     price per night: ₱2,500/night");
                             daysBooked = choices("     Input number of days to be booked: ",1, 10,"      Invalid! Please input number of days to be booked: ");
-                            indexAvailable = newReservation(daysBooked, 3);
+                            indexAvailable = newReservation(daysBooked, 1);
                             System.out.println(indexAvailable==-1 ? "     No Available Rooms" : "     Available Room at "+standardRooms[indexAvailable][0]);
+                            System.out.print(indexAvailable==-1 ? "\n     -----Reservation Summary-----\n     No Available Room\n" : reservationSummary(guestName, 1, daysBooked, indexAvailable));
                             break;
                         case 2:
                             displayRoomAvailability(deluxeRooms);
@@ -159,8 +160,9 @@ public class HotelReservationSystemSimulation {
                                     "     available rooms: " + countAvailable(deluxeRooms) + "\n" +
                                     "     price per night: ₱4,000/night");
                             daysBooked = choices("     Input number of days to be booked: ",1, 10,"      Invalid! Please input number of days to be booked: ");
-                            indexAvailable = newReservation(daysBooked, 3);
+                            indexAvailable = newReservation(daysBooked, 2);
                             System.out.println(indexAvailable==-1 ? "     No Available Rooms" : "     Available Room at "+deluxeRooms[indexAvailable][0]);
+                            System.out.print(indexAvailable==-1 ? "\n     -----Reservation Summary-----\n     No Available Room\n" : reservationSummary(guestName, 2, daysBooked, indexAvailable));
                             break;
                         case 3:
                             displayRoomAvailability(suiteRooms);
@@ -171,15 +173,18 @@ public class HotelReservationSystemSimulation {
                             daysBooked = choices("     Input number of days to be booked: ",1, 10,"      Invalid! Please input number of days to be booked: ");
                             indexAvailable = newReservation(daysBooked, 3);
                             System.out.println(indexAvailable==-1 ? "     No Available Rooms" : "     Available Room at "+suiteRooms[indexAvailable][0]);
+                            System.out.print(indexAvailable==-1 ? "\n     -----Reservation Summary-----\n     No Available Room\n" : reservationSummary(guestName, 3, daysBooked, indexAvailable));
                             break;
                     }
+                    System.out.print("     press any key to continue, press '0' to end: ");
+                    running = !keyboard.nextLine().equals("0");
                     break;
                 case 3:
                     System.out.println();
                     System.out.print("     Input Guest Name: ");
                     String checkInName = keyboard.nextLine();
                     int roomType = choices(
-                            "Select Room Type (1: Standard, 2: Deluxe, 3: Suite): ",
+                            "     Select Room Type (1: Standard, 2: Deluxe, 3: Suite): ",
                             1, 3,
                             "     Invalid room type!"
                     );
@@ -198,27 +203,27 @@ public class HotelReservationSystemSimulation {
                     }
 
                     displayRoomAvailability(selectedRooms);
-                    System.out.print("Input Room Number: ");
+                    System.out.print("     Input Room Number: ");
                     String roomNumber = keyboard.nextLine();
 
                     boolean found = false;
                     for (int i = 0; i < selectedRooms.length; i++) {
                         if (selectedRooms[i][0].equalsIgnoreCase(roomNumber)) {
                             found = true;
-                            if (selectedRooms[i][1].equals("Occupied")) {
-                                System.out.println("Room is already occupied!");
+                            if (selectedRooms[i][1].equals("     Occupied")) {
+                                System.out.println("     Room is already occupied!");
                             } else {
-                                System.out.print("Enter Payment: ₱");
+                                System.out.print("     Enter Payment: ₱");
                                 double payment = Double.parseDouble(keyboard.nextLine());
                                 if (payment >= 2500) {
                                     selectedRooms[i][1] = "Occupied";
                                     selectedRooms[i][2] = checkInName;
 
-                                    System.out.println("Payment Successful!");
-                                    System.out.println("Check-In Successful!");
-                                    System.out.println("Guest " + checkInName + " is now occupying Room " + roomNumber);
+                                    System.out.println("     Payment Successful!");
+                                    System.out.println("     Check-In Successful!");
+                                    System.out.println("     Guest " + checkInName + " is now occupying Room " + roomNumber);
                                 } else {
-                                    System.out.println("Payment Failed! Insufficient payment.");
+                                    System.out.println("     Payment Failed! Insufficient payment.");
                                 }
                             }
                             break;
@@ -227,6 +232,8 @@ public class HotelReservationSystemSimulation {
                     if (!found) {
                         System.out.println("     Room number not found!");
                     }
+                    System.out.print("     press any key to continue, press '0' to end: ");
+                    running = !keyboard.nextLine().equals("0");
                     break;
                 case 4:
 
@@ -306,58 +313,65 @@ public class HotelReservationSystemSimulation {
         int indexOfAvailable = -1;
         switch (choice) {
             case 1:
-                for (int i = standardRooms.length-1; i > 0; i--) {
+                for (int i = standardRooms.length-1; i >= 0; i--) {
                     available = true;
-                    for (int j=0; j<dateIndexes.length; j++) {
-                        if ("Booked".equalsIgnoreCase(standardRooms[i][dateIndexes[j]])) {
-                            available = false;
-                            break;
-                        }
-                        if ("Occupied".equalsIgnoreCase(standardRooms[i][dateIndexes[j]])) {
-                            available = false;
-                            break;
-                        }
+                    for (int dateIndex : dateIndexes) {
+                        if ("Booked".equalsIgnoreCase(standardRooms[i][dateIndex])) {available = false; break;}
+                        if ("Occupied".equalsIgnoreCase(standardRooms[i][dateIndex])) {available = false; break;}
                     }
-                    if (available) indexOfAvailable = i+1;
+                    if (available) indexOfAvailable = i;
                 }
                 break;
             case 2:
-                for (int i = deluxeRooms.length-1; i > 0; i--) {
+                for (int i = deluxeRooms.length-1; i >= 0; i--) {
                     available = true;
-                    for (int j=0; j<dateIndexes.length; j++) {
-                        if ("Booked".equalsIgnoreCase(deluxeRooms[i][dateIndexes[j]])) {
-                            available = false;
-                            break;
-                        }
-                        if ("Occupied".equalsIgnoreCase(deluxeRooms[i][dateIndexes[j]])) {
-                            available = false;
-                            break;
-                        }
+                    for (int dateIndex : dateIndexes) {
+                        if ("Booked".equalsIgnoreCase(deluxeRooms[i][dateIndex])) {available = false; break;}
+                        if ("Occupied".equalsIgnoreCase(deluxeRooms[i][dateIndex])) {available = false; break;}
                     }
-                    if (available) indexOfAvailable = i+1;
+                    if (available) indexOfAvailable = i;
                 }
                 break;
             case 3:
-                for (int i = suiteRooms.length-1; i > 0; i--) {
+                for (int i = suiteRooms.length-1; i >= 0; i--) {
                     available = true;
-                    for (int j=0; j<dateIndexes.length; j++) {
-                        if ("Booked".equalsIgnoreCase(suiteRooms[i][dateIndexes[j]])) {
-                            available = false;
-                            break;
-                        }
-                        if ("Occupied".equalsIgnoreCase(suiteRooms[i][dateIndexes[j]])) {
-                            available = false;
-                            break;
-                        }
+                    for (int dateIndex : dateIndexes) {
+                        if ("Booked".equalsIgnoreCase(suiteRooms[i][dateIndex])) {available = false; break;}
+                        if ("Occupied".equalsIgnoreCase(suiteRooms[i][dateIndex])) {available = false; break;}
                     }
-                    if (available) indexOfAvailable = i+1;
+                    if (available) indexOfAvailable = i;
                 }
                 break;
         }
+        if (indexOfAvailable!=-1) changeArray(choice, indexOfAvailable, dateIndexes, "Booked");
         return indexOfAvailable;
     }
 
-    public static void changeArray(String[][] arrayToBeChanged, String changes) {
+    public static String reservationSummary(String name, int choice, int daysBooked, int roomReserved) {
+        return (
+                "\n" +
+                        "     -----Reservation Summary-----\n" +
+                        "     Guest Name: " + name + "\n" +
+                        "     Room Type: " + (choice==1 ? "Standard" : (choice==2 ? "Deluxe" : "Suite")) + "\n" +
+                        "     Room Number Assigned: " + (choice==1 ? standardRooms[roomReserved][0] : (choice==2 ? deluxeRooms[roomReserved][0] : suiteRooms[roomReserved][0])) + "\n" +
+                        "     Days Booked: " + daysBooked + "\n" +
+                        "     Total Reservation Fee Due Now: P" + ((choice==1 ? 2500 : (choice==2 ? 4000 : 8000))*daysBooked) + ".00\n" +
+                        "     Update Status: Room " + (choice==1 ? standardRooms[roomReserved][0] : (choice==2 ? deluxeRooms[roomReserved][0] : suiteRooms[roomReserved][0])) + " is now set to 'Booked' by " + name + "\n"
+        );
+    }
 
+    public static void changeArray(int choice, int indexToChangeX, int[] indexToChangeY, String changes) {
+        for (int i=0; i<indexToChangeY.length; i++)
+        switch (choice) {
+            case 1:
+                standardRooms[indexToChangeX][indexToChangeY[i]] = changes;
+                break;
+            case 2:
+                deluxeRooms[indexToChangeX][indexToChangeY[i]] = changes;
+                break;
+            case 3:
+                suiteRooms[indexToChangeX][indexToChangeY[i]] = changes;
+                break;
+        }
     }
 }
