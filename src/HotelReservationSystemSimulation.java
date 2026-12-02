@@ -245,7 +245,12 @@ public class HotelReservationSystemSimulation {
                     }
                     break;
                 case 4:
-
+                    System.out.println();
+                    System.out.print("     Input Room Number: ");
+                    String outRoom = keyboard.nextLine().trim();
+                    checkOut(outRoom);
+                    System.out.print("     press any key to continue, press '0' to end: ");
+                    running = !keyboard.nextLine().equals("0");
                     break;
                 case 0:
                     running = false;
@@ -410,5 +415,79 @@ public class HotelReservationSystemSimulation {
                 suiteRooms[indexX][indexY[i]] = changes;
                 break;
         }
+    }
+    public static void checkOut(String roomNumber) {
+        String[][] rooms;
+        int rate;
+        char type = roomNumber.isEmpty() ? ' ' : Character.toUpperCase(roomNumber.charAt(0));
+
+        switch (type) {
+            case 'S': rooms = standardRooms; rate = 2500; break;
+            case 'D': rooms = deluxeRooms;   rate = 4000; break;
+            case 'T': rooms = suiteRooms;    rate = 8000; break;
+            default:
+                System.out.println("     Room number not found!");
+                return;
+        }
+
+        // find the room row
+        int row = -1;
+        for (int i = 0; i < rooms.length; i++) {
+            if (rooms[i][0].equalsIgnoreCase(roomNumber)) { row = i; break; }
+        }
+        if (row == -1) {
+            System.out.println("     Room number not found!");
+            return;
+        }
+
+        // must be checked in
+        if (!"Occupied".equalsIgnoreCase(rooms[row][1])) {
+            System.out.println("     Room " + rooms[row][0] + " is not occupied. Cannot check out.");
+            return;
+        }
+
+        // count nights
+        int nights = 0;
+        for (int c = 1; c <= 10; c++) {
+            if ("Booked".equalsIgnoreCase(rooms[row][c]) || "Occupied".equalsIgnoreCase(rooms[row][c])) {
+                nights++;
+            }
+        }
+
+        double subtotal   = rate * nights;
+        double serviceFee = 250;
+        double tax        = (subtotal + serviceFee) * 0.10;
+        double total      = subtotal + serviceFee + tax;
+
+        System.out.println("\n     -----Final Bill-----");
+        System.out.printf("     Room: %s%n", rooms[row][0]);
+        System.out.printf("     Nights: %d%n", nights);
+        System.out.printf("     Subtotal:         P%,.2f%n", subtotal);
+        System.out.printf("     Service Fee:      P%,.2f%n", serviceFee);
+        System.out.printf("     Tax (10%%):        P%,.2f%n", tax);
+        System.out.printf("     Total Amount Due: P%,.2f%n", total);
+
+        // payment
+        double paid;
+        while (true) {
+            System.out.print("     Enter Payment: P");
+            try {
+                paid = Double.parseDouble(keyboard.nextLine());
+            } catch (NumberFormatException e) {
+                System.out.println("     Invalid amount!");
+                continue;
+            }
+            if (paid >= total) break;
+            System.out.println("     Payment Failed! Insufficient amount.");
+        }
+
+        System.out.println("     Payment Successful!");
+        System.out.printf("     Amount Paid: P%,.2f%n", paid);
+        System.out.printf("     Change Due:  P%,.2f%n", paid - total);
+
+        // reset the whole row except the room number
+        for (int c = 1; c <= 10; c++) rooms[row][c] = "";
+
+        System.out.println("     Check-Out Complete. Room " + rooms[row][0] + " is now available.");
     }
 }
